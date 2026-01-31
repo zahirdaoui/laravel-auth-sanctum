@@ -1,0 +1,39 @@
+first we need to install laravel sanctom
+
+--> composer require laravel/sanctum
+publish providers
+to create file config/sanctum.php and table personal_access_tokens
+
+---> php artisan vendor:publish --provider="Laravel\Sanctum\SanctumServiceProvider"
+
+after that we migrate database 
+---> php artisan migrate
+
+after that we need to edit models User and add 
+---<   use HasApiTokens, HasFactory, Notifiable;
+
+after check middlware in kernal if exists
+--> protected $middlewareGroups = [
+    'api' => [
+        \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class,
+        'throttle:api',
+        \Illuminate\Routing\Middleware\SubstituteBindings::class,
+    ],
+];
+if we have this ThrottleRequests::class.':api' edit it to this 'throttle:api',
+
+
+and in projects we have login register logout and getCurrentUser
+
+
+❗ مشاكل شائعة
+الخطأ	الحل
+createToken undefined	تأكد من use HasApiTokens في User
+auth:sanctum not found	Sanctum مش متثبت أو Kernel غلط
+Route [login] not defined	استخدم auth:sanctum + API JSON
+401 Unauthorized	التوكن مش متحط في Postman
+
+
+
+
+
